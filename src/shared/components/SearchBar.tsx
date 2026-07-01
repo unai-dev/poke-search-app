@@ -1,4 +1,4 @@
-import { useState, type FC } from "react";
+import { useState, type FC, useRef } from "react";
 
 interface Props {
   placeholder?: string;
@@ -8,6 +8,12 @@ interface Props {
 
 export const SearchBar: FC<Props> = ({ placeholder = "Buscar", onQuery }) => {
   const [query, setQuery] = useState<string>("");
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const handleQuery = () => {
+    onQuery(query);
+    inputRef.current?.select();
+  };
 
   return (
     <>
@@ -24,20 +30,24 @@ export const SearchBar: FC<Props> = ({ placeholder = "Buscar", onQuery }) => {
           </svg>
           <input
             type="text"
+            ref={inputRef}
             className="w-full h-full outline-none text-sm text-gray-700"
             placeholder={placeholder}
             value={query}
-            onChange={(event) => {
-              setQuery(event.target.value);
+            onChange={(e) => {
+              setQuery(e.target.value);
             }}
             onKeyDown={(event) => {
-              if (event.key === "Enter") onQuery(query);
+              if (event.key === "Enter") {
+                onQuery(query);
+                inputRef.current?.select();
+              }
             }}
           />
           <button
             type="submit"
             className="bg-indigo-500 w-32 h-9 rounded-full text-sm  mr-1.25 hover:bg-indigo-300"
-            onClick={() => onQuery(query)}
+            onClick={handleQuery}
           >
             Buscar
           </button>
