@@ -5,10 +5,12 @@ import { getPokemonByQuery } from "../actions/get-pokemon-by-query.action";
 export const usePokemon = () => {
   const [pokemon, setPokemon] = useState<Pokemon | null>(null);
   const [previousTerms, setPreviousTerms] = useState<string[]>([]);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const pokemonsCache = useRef<Record<string, Pokemon>>({});
 
   const handleTermClicked = async (query: string) => {
+    setIsLoading(true);
     query = query.toLowerCase().trim();
 
     if (pokemonsCache.current[query]) {
@@ -18,9 +20,11 @@ export const usePokemon = () => {
 
     const pokemon = await getPokemonByQuery(query);
     setPokemon(pokemon);
+    setIsLoading(false);
   };
 
   const handleSearch = async (query: string) => {
+    setIsLoading(true);
     query = query.toLowerCase().trim();
 
     if (query === "") return;
@@ -41,12 +45,15 @@ export const usePokemon = () => {
     setPokemon(pokemon);
     pokemonsCache.current[query] = pokemon;
     console.log({ pokemonsCache });
+
+    setIsLoading(false);
   };
 
   return {
     // PROPS
     pokemon,
     previousTerms,
+    isLoading,
 
     // METHODS
     handleSearch,

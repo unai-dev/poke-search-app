@@ -5,7 +5,7 @@ import { PreviousTerms } from "../components/PreviousTerms";
 import { usePokemon } from "../hooks/usePokemon";
 
 export const SearchPokemon = () => {
-  const { pokemon, previousTerms, handleSearch, handleTermClicked } =
+  const { pokemon, isLoading, previousTerms, handleSearch, handleTermClicked } =
     usePokemon();
   return (
     <>
@@ -16,6 +16,7 @@ export const SearchPokemon = () => {
       <SearchBar placeholder="Buscar pokemons" onQuery={handleSearch} />
       <PreviousTerms terms={previousTerms} onTermClicked={handleTermClicked} />
 
+      {isLoading && <h2 className="text-2xl text-center">Loading...</h2>}
       {pokemon && <PokemonCard pokemon={pokemon} />}
     </>
   );
