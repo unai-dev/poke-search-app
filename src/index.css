@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+body {
+  background: linear-gradient(to bottom, #ff3e3e 50%, #f0f0f0 50%);
+
+  font-family: "Montserrat Alternates", sans-serif;
+  color: #fff;
+}
+
+button {
+  cursor: pointer;
+}
